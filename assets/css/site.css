@@ -540,3 +540,5 @@ a.card:hover { transform: translateY(-4px); }
 .dd-btn:hover, .dd-btn[aria-expanded="true"] { color: var(--ochre-text); border-bottom-color: var(--ochre-text); }
 .form input:hover, .form textarea:hover, .form input:focus, .form textarea:focus { border-bottom-color: var(--ochre-text); }
 .form .btn[type="submit"]:hover { color: var(--ochre-text); }
+
+.dd-btn:focus:not(:focus-visible), .lang-btn:focus:not(:focus-visible), .btn:focus:not(:focus-visible) { outline: none; }

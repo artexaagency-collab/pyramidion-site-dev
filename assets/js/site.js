@@ -176,11 +176,11 @@
       Array.prototype.forEach.call(sel.options, function (o, i) {
         var li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = o.text;
         if (i === sel.selectedIndex) li.setAttribute("aria-selected", "true");
-        li.addEventListener("click", function () { sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); render(); closeAll(); });
+        li.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); render(); closeAll(); btn.blur(); });
         menu.appendChild(li);
       });
     }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); var was = open === state; closeAll(); if (!was) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); open = state; } });
+    btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var was = open === state; closeAll(); if (!was) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); open = state; } });
     var state = { btn: btn, menu: menu };
     sel.classList.add("visually-hidden"); sel.tabIndex = -1;
     sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(menu); wrap.appendChild(sel);
