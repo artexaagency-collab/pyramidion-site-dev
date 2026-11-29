@@ -131,17 +131,19 @@
         // Le monogramme (deux plaques, unités du logo : 1190 x 1060, centre 594 x 526, hauteur 956) est posé sous le titre,
         // il grandit légèrement pendant la première moitié, puis sa silhouette pleine s'étend jusqu'à couvrir l'écran
         if (mark) {
+          // Phase 1 (t 0 à 0.45) : le monogramme apparaît sous le titre et grandit légèrement.
+          // Phase 2 (t 0.45 à 1) : c'est le logo lui-même qui s'ouvre : il grossit autour d'un point de la plaque haute
+          // (594 x 100, entre le bord et la pointe de la coiffe) jusqu'à ce que cette zone remplisse l'écran.
           var W = intro.clientWidth, u = (vh * 0.44) / 956;
-          var a = Math.min(1, t / 0.5), b = Math.max(0, (t - 0.5) / 0.5);
-          a = 1 - Math.pow(1 - a, 3); b = b * b * b;
-          var k = u * (0.72 + 0.28 * a), cx = W / 2, cy = vh * 0.64;
-          var tm = "translate(" + (cx - 594 * k) + " " + (cy - 526 * k) + ") scale(" + k + ")";
+          var a = Math.min(1, t / 0.45), b = Math.max(0, Math.min(1, (t - 0.45) / 0.53));
+          a = 1 - Math.pow(1 - a, 3); b = b < 0.5 ? 4 * b * b * b : 1 - Math.pow(-2 * b + 2, 3) / 2;
+          var k1 = u * (0.72 + 0.28 * a), cx = W / 2, cy = vh * 0.64;
+          var ax = cx, ay = cy + (100 - 526) * k1;                      // position écran du point d'ancrage
+          var K = Math.max(ay / 52, (vh - ay) / 57, (W / 2) / 551) * 1.08;  // échelle finale : la bande 48..157 couvre l'écran
+          var k = b > 0 ? k1 * Math.pow(K / k1, b) : k1;                 // zoom géométrique (vitesse perçue constante)
+          var tm = "translate(" + (ax - 594 * k) + " " + (ay - 100 * k) + ") scale(" + k + ")";
           mark.forEach(function (pg) { pg.setAttribute("transform", tm); });
-          // la silhouette pleine de la pyramide (sommet 594 x 155, base y 950, demi-largeur 517) naît au centre du corps
-          // hachuré (centroïde 594 x 685), recouvre le monogramme puis l'écran : c'est le hero lui-même qui est découpé
-          var ks = u * (0.04 + b * 70), cyb = cy + (685 - 526) * k;
-          var ax = cx, ay = cyb - 530 * ks, by = cyb + 265 * ks, hw = 517 * ks;
-          hero.style.clipPath = b > 0 ? "polygon(" + ax + "px " + ay + "px, " + (ax - hw) + "px " + by + "px, " + (ax + hw) + "px " + by + "px)" : "polygon(50% 50%, 50% 50%, 50% 50%)";
+          hero.style.clipPath = b >= 1 ? "none" : "polygon(50% 50%, 50% 50%, 50% 50%)";
         }
       }
       fulls.forEach(function (f) {
