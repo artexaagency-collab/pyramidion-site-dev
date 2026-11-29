@@ -394,3 +394,26 @@ a.card:hover { transform: translateY(-4px); }
   .spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat-band { grid-template-columns: 1fr; gap: 28px; } .cat-band .cat-cover { max-width: 180px; }
 }
+
+/* --- v6.2 : sélecteur de langue déroulant, boutons sans cadre, cartes sans filets --- */
+.lang-dd { position: relative; font-size: 11px; letter-spacing: 0.2em; font-weight: 500; }
+.lang-dd summary { list-style: none; cursor: pointer; padding: 6px 0; display: inline-flex; align-items: center; gap: 8px; opacity: .75; transition: opacity .3s; }
+.lang-dd summary::-webkit-details-marker { display: none; }
+.lang-dd summary::after { content: ""; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease); }
+.lang-dd[open] summary, .lang-dd summary:hover { opacity: 1; }
+.lang-dd[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.lang-dd ul { position: absolute; right: 0; top: calc(100% + 14px); margin: 0; padding: 10px 0; list-style: none; min-width: 150px; background: var(--stone); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 24px 48px -24px rgba(28,26,23,.35); letter-spacing: .08em; text-transform: none; font-size: 13px; animation: pop .5s var(--ease); }
+.lang-dd ul a { display: block; padding: 9px 18px; opacity: .7; }
+.lang-dd ul a:hover, .lang-dd ul a[aria-current="true"] { opacity: 1; color: var(--ochre-text); }
+/* boutons : texte et filet au survol seulement, plus aucun cadre */
+.btn, .btn-light, .btn:hover, .btn-light:hover { border: 0; min-height: 0; padding: 6px 0; background: transparent; color: inherit; position: relative; }
+.btn-solid, .btn-solid:hover { border: 0; background: transparent; color: inherit; }
+.btn::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0; transform: scaleX(.4); transform-origin: left; transition: opacity .4s, transform .7s var(--ease); }
+.btn:hover::before { opacity: 1; transform: none; }
+.btn-light { color: var(--stone); } .btn-light:hover { color: var(--stone); }
+.btn::after { opacity: .6; }
+.dark .btn, .dark .btn:hover { color: var(--stone); }
+.cat-actions .quiet { border-bottom: 0; }
+/* cartes : plus de filet sous le titre ; la ligne de survol du h3 suffit */
+.card .meta, .dark .card .meta { border-top: 0; padding-top: 2px; }
+.swatch .meta { border-top: 0; }

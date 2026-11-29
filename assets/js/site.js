@@ -139,3 +139,10 @@
     last = y;
   }, { passive: true });
 })();
+
+/* Sélecteur de langue : se referme au clic ailleurs ou à Échap */
+(function () {
+  var dd = document.querySelector(".lang-dd"); if (!dd) return;
+  document.addEventListener("click", function (e) { if (!dd.contains(e.target)) dd.removeAttribute("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dd.removeAttribute("open"); });
+})();
