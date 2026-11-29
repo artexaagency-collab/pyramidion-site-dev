@@ -396,15 +396,6 @@ a.card:hover { transform: translateY(-4px); }
 }
 
 /* --- v6.2 : sélecteur de langue déroulant, boutons sans cadre, cartes sans filets --- */
-.lang-dd { position: relative; font-size: 11px; letter-spacing: 0.2em; font-weight: 500; }
-.lang-dd summary { list-style: none; cursor: pointer; padding: 6px 0; display: inline-flex; align-items: center; gap: 8px; opacity: .75; transition: opacity .3s; }
-.lang-dd summary::-webkit-details-marker { display: none; }
-.lang-dd summary::after { content: ""; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease); }
-.lang-dd[open] summary, .lang-dd summary:hover { opacity: 1; }
-.lang-dd[open] summary::after { transform: translateY(1px) rotate(225deg); }
-.lang-dd ul { position: absolute; right: 0; top: calc(100% + 14px); margin: 0; padding: 10px 0; list-style: none; min-width: 150px; background: var(--stone); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 24px 48px -24px rgba(28,26,23,.35); letter-spacing: .08em; text-transform: none; font-size: 13px; animation: pop .5s var(--ease); }
-.lang-dd ul a { display: block; padding: 9px 18px; opacity: .7; }
-.lang-dd ul a:hover, .lang-dd ul a[aria-current="true"] { opacity: 1; color: var(--ochre-text); }
 /* boutons : texte et filet au survol seulement, plus aucun cadre */
 .btn, .btn-light, .btn:hover, .btn-light:hover { border: 0; min-height: 0; padding: 6px 0; background: transparent; color: inherit; position: relative; }
 .btn-solid, .btn-solid:hover { border: 0; background: transparent; color: inherit; }
@@ -442,3 +433,28 @@ a.card:hover { transform: translateY(-4px); }
 .nav-item > a { padding: 26px 0; display: inline-block; }
 .nav > a { padding: 26px 0; display: inline-block; }
 @media (max-width: 860px) { .nav > a, .nav-item > a { padding: 14px var(--gutter); display: block; } }
+
+/* --- v6.4 : menus flottants, même famille pour la langue et les sections --- */
+.site-header .wrap { height: 72px; min-height: 72px; }
+.site-header { overflow: visible; }
+.lang-dd { position: relative; }
+.lang-btn { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; opacity: .8; transition: opacity .3s; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { opacity: 1; }
+.lang-btn::after { content: ""; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease); }
+.lang-btn[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+.lang-menu, .nav-item .sub { position: absolute; top: calc(100% + 6px); margin: 0; padding: 10px 0; list-style: none; min-width: 180px; background: #FBFAF7; color: var(--ink); border: 0; border-radius: 10px; box-shadow: 0 2px 6px rgba(28,26,23,.06), 0 24px 56px -20px rgba(28,26,23,.28); letter-spacing: .02em; text-transform: none; font-size: 14px; font-weight: 400; z-index: 60; }
+.lang-menu { right: -8px; top: calc(100% + 14px); animation: pop .45s var(--ease); }
+.lang-menu[hidden] { display: none; }
+.lang-menu a, .nav-item .sub a { display: block; padding: 11px 22px; opacity: .72; white-space: nowrap; transition: opacity .25s, color .25s; }
+.lang-menu a:hover, .nav-item .sub a:hover, .lang-menu a[aria-current="true"] { opacity: 1; }
+.lang-menu a[aria-current="true"] { color: var(--ochre-text); }
+.nav-item .sub { left: -22px; top: calc(100% - 14px); min-width: 250px; }
+.nav-item .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }  /* pont de survol */
+.site-header.on-dark .lang-menu, .site-header.on-dark .nav-item .sub { color: var(--ink); }
+@media (max-width: 860px) {
+  .lang-menu { right: 0; }
+  .nav-item .sub { position: static; border-radius: 0; box-shadow: none; background: transparent; padding: 0 0 8px; min-width: 0; }
+}
+
+.lang-dd .lang-menu { font-size: 14px; letter-spacing: .02em; border: 0; border-radius: 10px; background: #FBFAF7; min-width: 190px; padding: 12px 0; }
+.lang-dd .lang-menu a { padding: 11px 24px; }

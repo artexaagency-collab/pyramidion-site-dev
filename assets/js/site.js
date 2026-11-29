@@ -140,9 +140,12 @@
   }, { passive: true });
 })();
 
-/* Sélecteur de langue : se referme au clic ailleurs ou à Échap */
+/* Sélecteur de langue : panneau flottant, fermé au clic ailleurs ou à Échap */
 (function () {
   var dd = document.querySelector(".lang-dd"); if (!dd) return;
-  document.addEventListener("click", function (e) { if (!dd.contains(e.target)) dd.removeAttribute("open"); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dd.removeAttribute("open"); });
+  var btn = dd.querySelector(".lang-btn"), menu = dd.querySelector(".lang-menu");
+  function set(open) { btn.setAttribute("aria-expanded", open); menu.hidden = !open; }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); set(menu.hidden); });
+  document.addEventListener("click", function (e) { if (!dd.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
 })();
