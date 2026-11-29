@@ -113,6 +113,8 @@
   var sh = document.querySelector(".stone-hero img:not(.contain)");
   var hero = document.querySelector(".hero");
   var intro = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : document.querySelector(".intro");
+  // (un <g> n'est pas pris en compte dans un clipPath : la transformation est posée sur chaque polygone du monogramme)
+  var mark = document.getElementById("pyr-clip") ? document.querySelectorAll("#pyr-clip polygon.m") : null, solid = document.getElementById("pyr-solid");
   var fulls = document.querySelectorAll(".full");
   var ticking = false;
   function onScroll() {
@@ -125,8 +127,20 @@
         // progression de l'ouverture : 0 en haut de page, 1 quand le bloc collant arrive en fin de course, avec un palier au début et à la fin
         var raw = Math.max(0, Math.min(1, y / (intro.offsetHeight - vh)));
         var t = Math.max(0, Math.min(1, (raw - 0.08) / 0.78));
-        t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         intro.style.setProperty("--t", t.toFixed(4));
+        // Le monogramme (unités du logo : 1190 x 1000, centre 595 x 552, hauteur utile 795) est posé sous le titre,
+        // il grandit légèrement pendant la première moitié, puis sa silhouette pleine s'étend jusqu'à couvrir l'écran
+        if (mark && solid) {
+          var W = intro.clientWidth, u = (vh * 0.46) / 795;
+          var a = Math.min(1, t / 0.5), b = Math.max(0, (t - 0.5) / 0.5);
+          a = 1 - Math.pow(1 - a, 3); b = b * b * b;
+          // la silhouette pleine naît au centre du corps hachuré (centroïde 595 x 685), couvre le monogramme puis l'écran
+          var k = u * (0.72 + 0.28 * a), ks = u * (0.04 + b * 70);
+          var cx = W / 2, cy = vh * 0.64, cyb = cy + (685 - 552) * k;
+          var tm = "translate(" + (cx - 595 * k) + " " + (cy - 552 * k) + ") scale(" + k + ")";
+          mark.forEach(function (pg) { pg.setAttribute("transform", tm); });
+          solid.setAttribute("transform", b > 0 ? "translate(" + (cx - 595 * ks) + " " + (cyb - 685 * ks) + ") scale(" + ks + ")" : "scale(0)");
+        }
       }
       fulls.forEach(function (f) {
         var r = f.getBoundingClientRect();
