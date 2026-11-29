@@ -461,3 +461,4 @@ a.card:hover { transform: translateY(-4px); }
 /* repli sans script : le panneau s'ouvre au focus clavier ou au clic sur le bouton */
 .lang-dd:focus-within .lang-menu[hidden] { display: block; }
 .lang-btn { -webkit-appearance: none; appearance: none; border-radius: 0; }
+.nav-item.closed .sub, .nav-item.closed:hover .sub, .nav-item.closed:focus-within .sub { opacity: 0; visibility: hidden; pointer-events: none; }

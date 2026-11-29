@@ -149,3 +149,14 @@
   document.addEventListener("click", function (e) { if (!dd.contains(e.target)) set(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
 })();
+
+/* Sous-menus de navigation : se referment au clic sur un lien (ancre de la même page comprise) et se réarment au prochain survol */
+(function () {
+  document.querySelectorAll(".nav-item").forEach(function (item) {
+    var sub = item.querySelector(".sub"); if (!sub) return;
+    sub.addEventListener("click", function (e) { if (e.target.closest("a")) { item.classList.add("closed"); if (document.activeElement) document.activeElement.blur(); } });
+    item.addEventListener("mouseleave", function () { item.classList.remove("closed"); });
+  });
+  var lm = document.querySelector(".lang-menu");
+  if (lm) lm.addEventListener("click", function (e) { if (e.target.closest("a")) { lm.hidden = true; } });
+})();
