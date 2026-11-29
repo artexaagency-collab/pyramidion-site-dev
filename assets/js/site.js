@@ -131,19 +131,15 @@
         // Le monogramme (deux plaques, unités du logo : 1190 x 1060, centre 594 x 526, hauteur 956) est posé sous le titre,
         // il grandit légèrement pendant la première moitié, puis sa silhouette pleine s'étend jusqu'à couvrir l'écran
         if (mark) {
-          // Phase 1 (t 0 à 0.45) : le monogramme apparaît sous le titre et grandit légèrement.
-          // Phase 2 (t 0.45 à 1) : c'est le logo lui-même qui s'ouvre : il grossit autour d'un point de la plaque haute
-          // (594 x 100, entre le bord et la pointe de la coiffe) jusqu'à ce que cette zone remplisse l'écran.
-          var W = intro.clientWidth, u = (vh * 0.44) / 956;
-          var a = Math.min(1, t / 0.45), b = Math.max(0, Math.min(1, (t - 0.45) / 0.53));
-          a = 1 - Math.pow(1 - a, 3); b = b < 0.5 ? 4 * b * b * b : 1 - Math.pow(-2 * b + 2, 3) / 2;
-          var k1 = u * (0.72 + 0.28 * a), cx = W / 2, cy = vh * 0.64;
-          var ax = cx, ay = cy + (100 - 526) * k1;                      // position écran du point d'ancrage
-          var K = Math.max(ay / 52, (vh - ay) / 57, (W / 2) / 551) * 1.08;  // échelle finale : la bande 48..157 couvre l'écran
-          var k = b > 0 ? k1 * Math.pow(K / k1, b) : k1;                 // zoom géométrique (vitesse perçue constante)
-          var tm = "translate(" + (ax - 594 * k) + " " + (ay - 100 * k) + ") scale(" + k + ")";
+          // Le logo naît au centre exact de l'écran, à taille nulle, et grandit autour de son centre (594 x 526) jusqu'à
+          // dépasser l'écran ; le hero se fond par-dessus sur la fin pour découvrir l'image en plein écran.
+          var W = intro.clientWidth, cx = W / 2, cy = vh / 2;
+          var K = Math.max(W / 1104, vh / 959) * 1.6;                       // échelle finale : les plaques débordent l'écran
+          var e = Math.max(0, Math.min(1, t / 0.9));
+          e = e * e;                                                        // départ lent, accélération régulière (zoom)
+          var k = K * e;
+          var tm = "translate(" + (cx - 594 * k) + " " + (cy - 526 * k) + ") scale(" + k + ")";
           mark.forEach(function (pg) { pg.setAttribute("transform", tm); });
-          hero.style.clipPath = b >= 1 ? "none" : "polygon(50% 50%, 50% 50%, 50% 50%)";
         }
       }
       fulls.forEach(function (f) {
