@@ -32,19 +32,19 @@
   // 3. Filtres de la collection (boutons aria-pressed, cartes data-family)
   var filters = document.querySelector(".filters");
   if (filters) {
+    // Les filtres sont des ancres : défilement vers la section, et l'état actif suit la section visible (rien n'est masqué)
     var sections = ["marble", "natural", "granite", "landscape"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    function apply(f, scroll) {
-      filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.filter === f ? "true" : "false"); });
-      sections.forEach(function (s) { s.style.display = (f === "all" || s.id === f) ? "" : "none"; });
-      if (scroll && f !== "all") { var s = document.getElementById(f); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    }
+    function mark(f) { filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.filter === f ? "true" : "false"); }); }
     filters.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; b.blur();
-      apply(b.dataset.filter, false);
+      var f = b.dataset.filter, target = f === "all" ? filters : document.getElementById(f);
+      if (target) { var y = target.getBoundingClientRect().top + window.pageYOffset - (f === "all" ? 96 : 84); window.scrollTo({ top: y, behavior: "smooth" }); if (f !== "all") history.replaceState(null, "", "#" + f); else history.replaceState(null, "", location.pathname); }
     });
-    // arrivée par ancre (#granite depuis le menu) : on active le filtre correspondant
-    function fromHash() { var h = location.hash.replace("#", ""); if (sections.some(function (s) { return s.id === h; })) apply(h, false); }
-    fromHash(); window.addEventListener("hashchange", fromHash);
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+    if (!location.hash) mark("all");
   }
 })();
 

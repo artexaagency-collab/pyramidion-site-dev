@@ -589,3 +589,6 @@ a.card:hover { transform: translateY(-4px); }
 }
 .lang-menu { margin-top: 0; }
 .nav-item .sub, .lang-menu { top: calc(100% + 1px); }
+
+html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
