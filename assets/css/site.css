@@ -592,3 +592,6 @@ a.card:hover { transform: translateY(-4px); }
 
 html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 84px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* bandeau ouvert : le filet de l'en-tête s'efface, le bandeau en porte un seul en bas */
+.site-header:has(.nav-item:hover), .site-header:has(.nav-item:focus-within), .site-header:has(.lang-btn[aria-expanded="true"]) { border-bottom-color: transparent; }
+.nav-item .sub, .lang-menu { top: 100%; }
