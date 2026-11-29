@@ -22,7 +22,8 @@
   var hero = document.querySelector(".hero");
   if (header && hero) {
     var update = function () {
-      var past = window.scrollY > hero.offsetHeight - 72;
+      var ref = document.querySelector(".intro") || hero;
+      var past = window.scrollY > ref.offsetHeight - 72;
       header.classList.toggle("on-dark", !past);
     };
     update();
@@ -111,6 +112,7 @@
   // 6 + 8. Tout ce qui dépend de la position de scroll, dans un seul rAF
   var sh = document.querySelector(".stone-hero img:not(.contain)");
   var hero = document.querySelector(".hero");
+  var intro = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : document.querySelector(".intro");
   var fulls = document.querySelectorAll(".full");
   var ticking = false;
   function onScroll() {
@@ -119,6 +121,13 @@
       var y = window.scrollY, vh = window.innerHeight;
       if (sh) sh.style.setProperty("--py", Math.round(y * 0.22) + "px");
       if (hero) hero.style.setProperty("--hp", Math.max(0, Math.min(1, y / (hero.offsetHeight * 0.7))).toFixed(3));
+      if (intro) {
+        // progression de l'ouverture : 0 en haut de page, 1 quand le bloc collant arrive en fin de course, avec un palier au début et à la fin
+        var raw = Math.max(0, Math.min(1, y / (intro.offsetHeight - vh)));
+        var t = Math.max(0, Math.min(1, (raw - 0.08) / 0.78));
+        t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        intro.style.setProperty("--t", t.toFixed(4));
+      }
       fulls.forEach(function (f) {
         var r = f.getBoundingClientRect();
         var p = Math.max(0, Math.min(1, 1 - (r.top + r.height / 2) / (vh + r.height)));
