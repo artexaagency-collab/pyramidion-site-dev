@@ -417,3 +417,28 @@ a.card:hover { transform: translateY(-4px); }
 /* cartes : plus de filet sous le titre ; la ligne de survol du h3 suffit */
 .card .meta, .dark .card .meta { border-top: 0; padding-top: 2px; }
 .swatch .meta { border-top: 0; }
+
+/* --- v6.3 : sous-menus de navigation (sections de page), même dessin que le sélecteur de langue --- */
+.nav-item { position: relative; display: inline-flex; align-items: center; }
+.nav-item > a { padding: 24px 0; }
+.nav-item .sub { position: absolute; left: -18px; top: 100%; margin: 0; padding: 10px 0; list-style: none; min-width: 240px; background: var(--stone); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 24px 48px -24px rgba(28,26,23,.35); letter-spacing: .08em; text-transform: none; font-size: 13px; font-weight: 400; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .35s, transform .5s var(--ease), visibility 0s .35s; }
+.nav-item:hover .sub, .nav-item:focus-within .sub { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .5s var(--ease); }
+.nav-item .sub a { display: block; padding: 9px 18px; opacity: .7; white-space: nowrap; }
+.nav-item .sub a:hover { opacity: 1; color: var(--ochre-text); }
+.site-header.on-dark .nav-item .sub { color: var(--ink); }
+@media (max-width: 860px) {
+  .nav-item { display: block; } .nav-item > a { padding: 14px var(--gutter); display: block; }
+  .nav-item .sub { position: static; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; background: transparent; padding: 0 0 8px; }
+  .nav-item .sub a { padding: 8px calc(var(--gutter) + 16px); font-size: 13px; }
+}
+/* filtres et bouton de menu : même registre, texte nu, filet au survol ou à l'état actif */
+.filters { gap: 28px; }
+.filters button { min-height: 0; padding: 6px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; color: var(--muted); letter-spacing: .2em; transition: color .3s, border-color .3s; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
+.menu-btn, .site-header.on-dark .menu-btn { border: 0; padding: 0; min-width: 0; letter-spacing: .2em; }
+.form button.btn-solid { border-bottom: 1px solid currentColor; padding: 6px 0; }
+.nav { align-items: center; flex-wrap: nowrap; }
+.nav-item > a { padding: 26px 0; display: inline-block; }
+.nav > a { padding: 26px 0; display: inline-block; }
+@media (max-width: 860px) { .nav > a, .nav-item > a { padding: 14px var(--gutter); display: block; } }
