@@ -458,3 +458,6 @@ a.card:hover { transform: translateY(-4px); }
 
 .lang-dd .lang-menu { font-size: 14px; letter-spacing: .02em; border: 0; border-radius: 10px; background: #FBFAF7; min-width: 190px; padding: 12px 0; }
 .lang-dd .lang-menu a { padding: 11px 24px; }
+/* repli sans script : le panneau s'ouvre au focus clavier ou au clic sur le bouton */
+.lang-dd:focus-within .lang-menu[hidden] { display: block; }
+.lang-btn { -webkit-appearance: none; appearance: none; border-radius: 0; }
