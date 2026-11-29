@@ -17,7 +17,7 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Pyramidion home"><img src="../assets/img/logo-dark.png" alt="Pyramidion" width="215" height="36" data-light="assets/img/logo-white.png" data-dark="assets/img/logo-dark.png"></a>
     <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="collection.html">Collection</a><a href="services.html">Stone works</a><a href="guide.html">Stone guide</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
-    <div class="right"><nav class="lang" aria-label="Language"><a href="../contact.html" hreflang="el" lang="el" title="Ελληνικά">EL</a><a href="../en/contact.html" hreflang="en" lang="en" aria-current="true" title="English">EN</a><a href="../fr/contact.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><a class="btn nav-cta" href="contact.html">Request samples</a>
+    <div class="right"><nav class="lang" aria-label="Language"><a href="../contact.html" hreflang="el" lang="el" title="Ελληνικά">EL</a><a href="../en/contact.html" hreflang="en" lang="en" aria-current="true" title="English">EN</a><a href="../fr/contact.html" hreflang="fr" lang="fr" title="Français">FR</a></nav><a class="btn nav-cta" href="contact.html">Request a quotation</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" data-menu="Menu" data-close="Close">Menu</button></div>
   </div>
 </header>
@@ -28,10 +28,10 @@
     <div>
       <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
       <h1 style="margin-top:24px">Talk to us</h1>
-      <p class="lead" style="margin-top:18px">Samples, test reports and quotations on request. Slab selection in the yard by appointment.</p>
+      <p class="lead" style="margin-top:18px">Quotations within five working days. Slab selection in our yard by appointment.</p>
       <div class="rows" style="margin-top:36px">
         <div class="row"><div class="k">Visit</div><div>3rd km Leof. Markopoulou, 19400 Koropi, Attica, Greece<br><a href="https://www.google.com/maps/search/?api=1&query=3rd+km+Leoforos+Markopoulou+Koropi+19400" rel="noopener" target="_blank">Open in Google Maps</a></div></div>
-        <div class="row"><div class="k">Hours</div><div>Monday to Friday 9:00 to 17:00<br>Saturday 10:00 to 15:00</div></div>
+        <div class="row"><div class="k">Hours</div><div>Monday to Friday, 9:00 to 15:00<br>Please book your visit in advance</div></div>
         <div class="row"><div class="k">Phone</div><div><a href="tel:+306943433224">+30 694 343 3224</a><br><a href="https://wa.me/306943433224" rel="noopener" target="_blank">WhatsApp on the same number</a></div></div>
         <div class="row"><div class="k">Email</div><div><a href="mailto:info@pyramidion.gr">info@pyramidion.gr</a></div></div>
       </div>
@@ -41,8 +41,8 @@
         <label>Name<input name="name" required autocomplete="name"></label>
         <label>Company<input name="company" autocomplete="organization"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Stone<select name="stone"><option value="">Any</option><option value="sinai-pearl">Sinai Pearl</option><option value="sunny-menia">Sunny Menia</option><option value="sunny-silvia">Sunny Silvia</option><option value="galala">Galala</option><option value="basalt">Basalt</option><option value="yellow-mountain-face">Yellow Mountain Face</option><option value="dark-yellow-mountain-face">Dark Yellow Mountain Face</option><option value="sugar-white-mountain-face">Sugar White Mountain Face</option><option value="cream-mountain-face">Cream Mountain Face</option><option value="light-grey-mountain-face">Light Grey Mountain Face</option><option value="basalt-mountain-face">Basalt Mountain Face</option><option value="split-face">Split face</option><option value="new-halayeb">New Halayeb</option><option value="gandola">Gandola</option><option value="premium-grey">Premium Grey</option><option value="garden-steps">Garden steps</option><option value="paving">Paving, flagstone &amp; cubes</option></select></label>
-        <label>Request<select name="subject"><option>Samples</option><option>Test report</option><option>Quotation</option><option>Yard visit</option></select></label>
+        <label>Stone<select name="stone"><option value="">Any</option><option value="sinai-pearl">Sinai Pearl</option><option value="sinai-grey">Sinai Grey</option><option value="sunny-menia">Sunny Menia</option><option value="sunny-silvia">Sunny Silvia</option><option value="galala">Galala</option><option value="basalt">Basalt</option><option value="light-yellow-mountain-face">Light Yellow Mountain Face</option><option value="dark-yellow-mountain-face">Dark Yellow Mountain Face</option><option value="sugar-white-mountain-face">Sugar White Mountain Face</option><option value="cream-mountain-face">Cream Mountain Face</option><option value="light-grey-mountain-face">Light Grey Mountain Face</option><option value="basalt-mountain-face">Basalt Mountain Face</option><option value="split-face">Split face</option><option value="new-halayeb">New Halayeb</option><option value="gandola">Gandola</option><option value="premium-grey">Premium Grey</option><option value="flagstone">Flagstone</option><option value="paving">Paving</option></select></label>
+        <label>Request<select name="subject"><option>Quotation</option><option>Technical data</option><option>Yard visit</option><option>Other</option></select></label>
         <label>Message<textarea name="message" placeholder="Project, quantities, formats, delivery date"></textarea></label>
         <div><button class="btn btn-solid" type="submit">Send</button></div>
         <p class="note">The form opens your email client. A server-side form replaces it on the production site.</p>
@@ -53,7 +53,7 @@
 <script>
 /* Pré-sélection de la pierre et du sujet depuis l'URL (?stone=...&subject=...) */
 (function(){var q=new URLSearchParams(location.search),f=document.querySelector('.form');if(!f)return;
-if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Test report';if(s==='quotation')f.subject.value='Quotation';})();
+if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Technical data';if(s==='quotation')f.subject.value='Quotation';})();
 </script>
 
 </main>
@@ -64,14 +64,15 @@ if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='da
         <img src="../assets/img/logo-white.png" alt="Pyramidion" width="215" height="36" style="height:30px;width:auto;margin-bottom:16px">
         <p>Natural stone, selected at the quarry and delivered to your project.</p>
       </div>
-      <div><span class="label">Visit</span><p>3rd km Leof. Markopoulou, 19400 Koropi, Attica, Greece<br>Monday to Friday 9:00 to 17:00 · Saturday 10:00 to 15:00</p></div>
+      <div><span class="label">Visit</span><p>3rd km Leof. Markopoulou, 19400 Koropi, Attica, Greece<br>Monday to Friday, 9:00 to 15:00 · Please book your visit in advance</p></div>
       <div><span class="label">Talk to us</span><p><a href="tel:+306943433224">+30 694 343 3224</a><br><a href="https://wa.me/306943433224">WhatsApp on the same number</a><br><a href="mailto:info@pyramidion.gr">info@pyramidion.gr</a></p></div>
       <div><span class="label">Collection</span><ul>
         <li><a href="collection.html#marble">Marble &amp; Limestone</a></li><li><a href="collection.html#natural">Natural Stone</a></li>
         <li><a href="collection.html#granite">Granite</a></li><li><a href="collection.html#landscape">Landscape &amp; Paving</a></li>
         <li><a href="services.html">Stone works</a></li><li><a href="guide.html">Stone guide</a></li></ul></div>
     </div>
-    <div class="bottom"><div>© 2027 Pyramidion I.K.E. · Koropi, Greece</div><div>Technical values indicative · Test report issued per lot</div></div>
+    <p class="vis-note">Interior and exterior scenes marked “Visualisation” are AI-generated images showing how the stones can be used; they are not photographs of completed projects. Material samples and blocks are photographed at our yard.</p>
+    <div class="bottom"><div>© 2027 Pyramidion I.K.E. · Greece</div><div>Technical values are indicative</div></div>
   </div>
 </footer>
 <div class="dev-badge" aria-hidden="true">Dev preview</div>

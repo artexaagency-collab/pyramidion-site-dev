@@ -339,3 +339,24 @@ a.card:hover { transform: translateY(-4px); }
   .statement .w { opacity: 1; }
   .rule, .section-head + .rule { border-top-color: currentColor; }
 }
+
+/* --- v6 : légendes éditoriales, pièces détourées, grilles de mosaïques, note de transparence --- */
+.vis-cap { margin-top: 10px; text-align: right; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.stone-hero + .wrap .vis-cap { margin-top: 12px; }
+.pieces { display: flex; gap: 32px; align-items: flex-end; justify-content: center; border-bottom: 1px solid currentColor; padding: 0 12px; min-height: 160px; }
+.pieces img { height: 150px; width: auto; }
+.pieces.tall { min-height: 360px; }
+.pieces.tall img { height: 340px; }
+.cornices { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; border-bottom: 1px solid currentColor; }
+.cornices .piece .ph { height: 90px; display: flex; align-items: flex-end; justify-content: center; }
+.cornices .piece img { max-height: 90px; max-width: 100%; width: auto; }
+.cornices .piece .meta { padding-top: 8px; font-size: 11px; color: var(--muted); text-align: center; }
+.mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.mosaic div { position: relative; overflow: hidden; background: var(--stone-2); }
+.mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.site-footer .vis-note { font-size: 11.5px; color: #9A9088; max-width: 80ch; margin: 28px 0 0; line-height: 1.5; }
+@media (max-width: 860px) {
+  .pieces.tall img { height: 220px; } .pieces.tall { min-height: 240px; } .pieces img { height: 110px; }
+  .cornices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mosaic { gap: 8px; }
+}
