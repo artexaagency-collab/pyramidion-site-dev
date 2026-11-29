@@ -13,7 +13,7 @@
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? (btn.dataset.close || "Close") : (btn.dataset.menu || "Menu");
+      // l'icône (deux traits qui deviennent une croix) est pilotée par aria-expanded
     });
   }
 
@@ -187,7 +187,7 @@
       item.classList.add("closed"); if (document.activeElement) document.activeElement.blur();
       // sur mobile, c'est le panneau entier qui se referme
       var nav = document.querySelector(".nav"), btn = document.querySelector(".menu-btn");
-      if (nav && btn && getComputedStyle(btn).display !== "none") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = btn.dataset.menu || "Menu"; }
+      if (nav && btn && getComputedStyle(btn).display !== "none") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
     });
     item.addEventListener("mouseleave", function () { item.classList.remove("closed"); });
   });

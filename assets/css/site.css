@@ -670,3 +670,15 @@ html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 84px; }
   .site-header .right { gap: 12px; }
   .lang-btn { font-size: 10px; letter-spacing: .16em; }
 }
+
+/* --- v8.12 : bouton de menu en icône (deux traits fins qui se croisent à l'ouverture) --- */
+.menu-btn { position: relative; width: 44px; height: 44px; min-width: 0; min-height: 0; padding: 0; margin-right: -10px; border: 0; background: none; display: none; }
+@media (max-width: 999px) { .menu-btn { display: block; } }
+.menu-btn i { position: absolute; left: 11px; right: 11px; top: 50%; height: 1px; background: currentColor; transition: transform .5s var(--ease), opacity .3s; }
+.menu-btn i:first-child { transform: translateY(-4px); }
+.menu-btn i:last-child { transform: translateY(4px); }
+.menu-btn[aria-expanded="true"] i:first-child { transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
+.menu-btn:hover { color: var(--ochre-text); }
+.site-header.on-dark .menu-btn:hover { color: var(--ochre-light); }
+.menu-btn:focus-visible { outline: none; color: var(--ochre-text); }
