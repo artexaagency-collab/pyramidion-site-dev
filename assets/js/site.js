@@ -182,7 +182,13 @@
 (function () {
   document.querySelectorAll(".nav-item").forEach(function (item) {
     var sub = item.querySelector(".sub"); if (!sub) return;
-    sub.addEventListener("click", function (e) { if (e.target.closest("a")) { item.classList.add("closed"); if (document.activeElement) document.activeElement.blur(); } });
+    sub.addEventListener("click", function (e) {
+      if (!e.target.closest("a")) return;
+      item.classList.add("closed"); if (document.activeElement) document.activeElement.blur();
+      // sur mobile, c'est le panneau entier qui se referme
+      var nav = document.querySelector(".nav"), btn = document.querySelector(".menu-btn");
+      if (nav && btn && getComputedStyle(btn).display !== "none") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = btn.dataset.menu || "Menu"; }
+    });
     item.addEventListener("mouseleave", function () { item.classList.remove("closed"); });
   });
   var lm = document.querySelector(".lang-menu");
