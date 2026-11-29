@@ -553,3 +553,39 @@ a.card:hover { transform: translateY(-4px); }
 .rule { border-top-color: var(--rule); }
 .label[style*="border-bottom:1px solid var(--ink)"] { border-bottom-color: var(--rule) !important; }
 .sec, .section-head { border-color: var(--rule); }
+
+/* --- v8.3 : menus comme des tiroirs de l'en-tête, sans carte ni ombre --- */
+.nav-item .sub, .lang-menu, .dd-menu { background: rgba(246,243,238,.96); backdrop-filter: blur(10px); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; padding: 14px 0 16px; animation: none; }
+.nav-item .sub { top: 100%; left: -22px; min-width: 240px; margin-top: 1px; }
+.lang-menu { top: 100%; right: -22px; margin-top: 23px; min-width: 190px; }
+.nav-item .sub a, .lang-menu a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; padding: 11px 22px; opacity: .6; }
+.nav-item .sub a::before, .lang-menu a::before { left: 22px; right: auto; width: calc(100% - 44px); bottom: 7px; }
+.nav-item .sub a:hover, .lang-menu a:hover, .lang-menu a[aria-current="true"] { opacity: 1; }
+/* en-tête sombre (pages à hero) : le tiroir est sombre aussi */
+.site-header.on-dark .nav-item .sub, .site-header.on-dark .lang-menu { background: rgba(28,26,23,.82); color: var(--stone); border-bottom-color: rgba(246,243,238,.18); }
+.site-header.on-dark .nav-item .sub a:hover, .site-header.on-dark .lang-menu a:hover, .site-header.on-dark .lang-menu a[aria-current="true"] { color: var(--ochre-light); }
+/* listes du formulaire : même dessin, en taille de lecture */
+.dd-menu { top: 100%; margin-top: 0; border-top: 1px solid var(--ink); background: var(--stone); backdrop-filter: none; }
+.dd-menu li { font-size: 14px; letter-spacing: .02em; padding: 11px 0; }
+.dd-menu li::before { left: 0; right: auto; width: 100%; bottom: 6px; }
+
+/* --- v8.4 : les menus sont un bandeau pleine largeur qui prolonge l'en-tête --- */
+.site-header { position: sticky; }
+.nav-item { position: static; }
+.lang-dd { position: static; }
+.nav-item .sub, .lang-menu { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 0; min-width: 0; background: rgba(246,243,238,.96); backdrop-filter: blur(10px); border: 0; border-bottom: 1px solid var(--rule); box-shadow: none; border-radius: 0; }
+.nav-item .sub .wrap, .lang-menu .wrap { display: flex; justify-content: flex-end; gap: 36px; margin: 0 auto; padding: 0; list-style: none; min-height: 56px; align-items: center; }
+.nav-item .sub a, .lang-menu a { display: inline-block; padding: 8px 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+.nav-item .sub a::before, .lang-menu a::before { left: 0; right: 0; width: auto; bottom: 4px; }
+.nav-item .sub a:hover, .lang-menu a:hover, .lang-menu a[aria-current="true"] { opacity: 1; }
+.nav-item .sub::before { top: -1px; height: 1px; }
+.site-header.on-dark .nav-item .sub, .site-header.on-dark .lang-menu { background: rgba(28,26,23,.78); border-bottom-color: rgba(246,243,238,.18); color: var(--stone); }
+.lang-menu[hidden] { display: none; }
+@media (max-width: 860px) {
+  .nav-item .sub { position: static; background: transparent; border: 0; }
+  .nav-item .sub .wrap { flex-direction: column; align-items: flex-start; gap: 0; min-height: 0; padding: 0 0 8px; }
+  .nav-item .sub a { padding: 8px calc(var(--gutter) + 16px); }
+  .lang-menu .wrap { justify-content: flex-start; padding: 0 var(--gutter); gap: 24px; }
+}
+.lang-menu { margin-top: 0; }
+.nav-item .sub, .lang-menu { top: calc(100% + 1px); }
