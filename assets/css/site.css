@@ -630,7 +630,8 @@ html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 84px; }
 
 /* --- v8.10 : l'ouverture se fait à travers le monogramme Pyramidion (coiffe + corps hachuré), invisible au départ --- */
 .intro-clip { position: absolute; width: 0; height: 0; }
-.intro .hero { clip-path: url(#pyr-clip); opacity: calc(var(--t) * 9); }
+.intro-mark { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; clip-path: url(#pyr-clip); opacity: calc(var(--t) * 9); }
+.intro .hero { clip-path: polygon(50% 50%, 50% 50%, 50% 50%); }
 .intro .hero .wrap { opacity: calc((var(--t) - 0.74) / 0.22); }
 .intro-dark { opacity: calc(1 - (var(--t) - 0.42) * 3.2); }
-@media (prefers-reduced-motion: reduce) { .intro .hero { clip-path: none; opacity: 1; } .intro .hero .wrap { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .intro-mark { display: none; } .intro .hero { clip-path: none !important; opacity: 1; } .intro .hero .wrap { opacity: 1; } }
