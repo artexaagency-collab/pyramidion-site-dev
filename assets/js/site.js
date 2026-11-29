@@ -160,3 +160,33 @@
   var lm = document.querySelector(".lang-menu");
   if (lm) lm.addEventListener("click", function (e) { if (e.target.closest("a")) { lm.hidden = true; } });
 })();
+
+/* Formulaire : chaque <select> est habillé en menu flottant (même dessin que le sélecteur de langue) ; le select natif reste la source de vérité */
+(function () {
+  var selects = document.querySelectorAll(".form select"); if (!selects.length) return;
+  var open = null;
+  function closeAll() { if (open) { open.menu.hidden = true; open.btn.setAttribute("aria-expanded", "false"); open = null; } }
+  selects.forEach(function (sel) {
+    var wrap = document.createElement("div"); wrap.className = "dd";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    var menu = document.createElement("ul"); menu.className = "dd-menu"; menu.hidden = true; menu.setAttribute("role", "listbox");
+    function render() {
+      btn.textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
+      menu.innerHTML = "";
+      Array.prototype.forEach.call(sel.options, function (o, i) {
+        var li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = o.text;
+        if (i === sel.selectedIndex) li.setAttribute("aria-selected", "true");
+        li.addEventListener("click", function () { sel.selectedIndex = i; sel.dispatchEvent(new Event("change")); render(); closeAll(); });
+        menu.appendChild(li);
+      });
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); var was = open === state; closeAll(); if (!was) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); open = state; } });
+    var state = { btn: btn, menu: menu };
+    sel.classList.add("visually-hidden"); sel.tabIndex = -1;
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(menu); wrap.appendChild(sel);
+    sel.addEventListener("change", render); render();
+    document.addEventListener("form:prefilled", render);
+  });
+  document.addEventListener("click", closeAll);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+})();

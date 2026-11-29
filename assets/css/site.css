@@ -497,3 +497,23 @@ a.card:hover { transform: translateY(-4px); }
 .site-footer a:hover { color: var(--ochre-light); }
 .cat-actions .quiet { border-bottom: 0; }
 @media (max-width: 860px) { .nav a::after { display: none; } }
+
+/* --- v7.2 : formulaire dans le registre du site --- */
+.form input, .form textarea { background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 10px 0; min-height: 44px; border-radius: 0; transition: border-color .3s; }
+.form input:focus, .form textarea:focus { border-bottom-color: var(--ink); }
+.form textarea { min-height: 120px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dd { position: relative; }
+.dd-btn { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 10px 0; min-height: 44px; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: border-color .3s; }
+.dd-btn::after { content: ""; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease); opacity: .6; }
+.dd-btn:hover, .dd-btn[aria-expanded="true"] { border-bottom-color: var(--ink); }
+.dd-btn[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+.dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 10px 0; list-style: none; background: #FBFAF7; color: var(--ink); border-radius: 10px; box-shadow: 0 2px 6px rgba(28,26,23,.06), 0 24px 56px -20px rgba(28,26,23,.28); z-index: 20; font-size: 14px; letter-spacing: .02em; text-transform: none; animation: pop .45s var(--ease); }
+.dd-menu[hidden] { display: none; }
+.dd-menu li { padding: 11px 22px; cursor: pointer; opacity: .72; transition: opacity .25s, color .25s; }
+.dd-menu li:hover, .dd-menu li[aria-selected="true"] { opacity: 1; }
+.dd-menu li[aria-selected="true"] { color: var(--ochre-text); }
+.form label { position: relative; }
+.form label:has(.dd-btn[aria-expanded="true"]) { z-index: 30; }
+.dd-menu { z-index: 40; }
+.reveal.in { will-change: auto; }

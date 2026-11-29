@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="../en/contact.html">
 <link rel="alternate" hreflang="fr" href="../fr/contact.html">
 <link rel="icon" href="../assets/img/mark-ochre.png" type="image/png">
-<link rel="stylesheet" href="../assets/css/site.css?v=aaaef92f">
+<link rel="stylesheet" href="../assets/css/site.css?v=a298fd1a">
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +41,7 @@
         <label>Company<input name="company" autocomplete="organization"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
         <label>Stone<select name="stone"><option value="">Any</option><option value="sinai-pearl">Sinai Pearl</option><option value="sinai-grey">Sinai Grey</option><option value="sunny-menia">Sunny Menia</option><option value="sunny-silvia">Sunny Silvia</option><option value="galala">Galala</option><option value="basalt">Basalt</option><option value="light-yellow-mountain-face">Light Yellow Mountain Face</option><option value="dark-yellow-mountain-face">Dark Yellow Mountain Face</option><option value="sugar-white-mountain-face">Sugar White Mountain Face</option><option value="cream-mountain-face">Cream Mountain Face</option><option value="light-grey-mountain-face">Light Grey Mountain Face</option><option value="basalt-mountain-face">Basalt Mountain Face</option><option value="split-face">Split face</option><option value="new-halayeb">New Halayeb</option><option value="gandola">Gandola</option><option value="premium-grey">Premium Grey</option><option value="flagstone">Flagstone</option><option value="paving">Paving</option></select></label>
-        <label>Request<select name="subject"><option>Quotation</option><option>Technical data</option><option>Printed catalogue</option><option>Yard visit</option><option>Other</option></select></label>
+        <label>Request<select name="subject"><option>Quotation</option><option>Technical data</option><option>Custom project or drawing</option><option>Stone not in the collection</option><option>Printed catalogue</option><option>Yard visit</option><option>Other</option></select></label>
         <label>Message<textarea name="message" placeholder="Project, quantities, formats, delivery date" data-catalogue="I would like to receive a printed copy of the Natural Stone Collection 2027. Postal address:"></textarea></label>
         <div><button class="btn btn-solid" type="submit">Send</button></div>
         <p class="note">The form opens your email client. A server-side form replaces it on the production site.</p>
@@ -52,7 +52,7 @@
 <script>
 /* Pré-sélection de la pierre et du sujet depuis l'URL (?stone=...&subject=...) */
 (function(){var q=new URLSearchParams(location.search),f=document.querySelector('.form');if(!f)return;
-if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Technical data';if(s==='quotation')f.subject.value='Quotation';if(s==='catalogue'){f.subject.value='Printed catalogue';f.message.value=f.message.dataset.catalogue||'';}})();
+if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Technical data';if(s==='quotation')f.subject.value='Quotation';if(s==='catalogue'){f.subject.value='Printed catalogue';f.message.value=f.message.dataset.catalogue||'';}if(s==='custom')f.subject.value='Custom project or drawing';if(s==='sourcing')f.subject.value='Stone not in the collection';document.dispatchEvent(new Event('form:prefilled'));})();
 </script>
 
 </main>
@@ -75,7 +75,7 @@ if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='da
   </div>
 </footer>
 <div class="dev-badge" aria-hidden="true">Dev preview</div>
-<script src="../assets/js/site.js?v=549b5c89"></script>
+<script src="../assets/js/site.js?v=3974d160"></script>
 <script>
 /* Logo : blanc sur hero sombre, noir dès que l'en-tête devient opaque */
 (function(){var h=document.querySelector('.site-header'),i=document.querySelector('.brand img');if(!h||!i)return;

@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="../en/contact.html">
 <link rel="alternate" hreflang="fr" href="../fr/contact.html">
 <link rel="icon" href="../assets/img/mark-ochre.png" type="image/png">
-<link rel="stylesheet" href="../assets/css/site.css?v=aaaef92f">
+<link rel="stylesheet" href="../assets/css/site.css?v=a298fd1a">
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +41,7 @@
         <label>Société<input name="company" autocomplete="organization"></label>
         <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
         <label>Pierre<select name="stone"><option value="">Indifférent</option><option value="sinai-pearl">Sinai Pearl</option><option value="sinai-grey">Sinai Grey</option><option value="sunny-menia">Sunny Menia</option><option value="sunny-silvia">Sunny Silvia</option><option value="galala">Galala</option><option value="basalt">Basalt</option><option value="light-yellow-mountain-face">Light Yellow Mountain Face</option><option value="dark-yellow-mountain-face">Dark Yellow Mountain Face</option><option value="sugar-white-mountain-face">Sugar White Mountain Face</option><option value="cream-mountain-face">Cream Mountain Face</option><option value="light-grey-mountain-face">Light Grey Mountain Face</option><option value="basalt-mountain-face">Basalt Mountain Face</option><option value="split-face">Éclaté</option><option value="new-halayeb">New Halayeb</option><option value="gandola">Gandola</option><option value="premium-grey">Premium Grey</option><option value="flagstone">Opus incertum</option><option value="paving">Dallage</option></select></label>
-        <label>Demande<select name="subject"><option>Devis</option><option>Données techniques</option><option>Catalogue imprimé</option><option>Visite du parc</option><option>Autre</option></select></label>
+        <label>Demande<select name="subject"><option>Devis</option><option>Données techniques</option><option>Projet sur mesure ou dessin</option><option>Pierre hors collection</option><option>Catalogue imprimé</option><option>Visite du parc</option><option>Autre</option></select></label>
         <label>Message<textarea name="message" placeholder="Projet, quantités, formats, date de livraison" data-catalogue="Je souhaite recevoir un exemplaire imprimé de la Natural Stone Collection 2027. Adresse postale :"></textarea></label>
         <div><button class="btn btn-solid" type="submit">Envoyer</button></div>
         <p class="note">Le formulaire ouvre votre messagerie. Un formulaire côté serveur le remplacera sur le site de production.</p>
@@ -52,7 +52,7 @@
 <script>
 /* Pré-sélection de la pierre et du sujet depuis l'URL (?stone=...&subject=...) */
 (function(){var q=new URLSearchParams(location.search),f=document.querySelector('.form');if(!f)return;
-if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Données techniques';if(s==='quotation')f.subject.value='Devis';if(s==='catalogue'){f.subject.value='Catalogue imprimé';f.message.value=f.message.dataset.catalogue||'';}})();
+if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Données techniques';if(s==='quotation')f.subject.value='Devis';if(s==='catalogue'){f.subject.value='Catalogue imprimé';f.message.value=f.message.dataset.catalogue||'';}if(s==='custom')f.subject.value='Projet sur mesure ou dessin';if(s==='sourcing')f.subject.value='Pierre hors collection';document.dispatchEvent(new Event('form:prefilled'));})();
 </script>
 
 </main>
@@ -75,7 +75,7 @@ if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='da
   </div>
 </footer>
 <div class="dev-badge" aria-hidden="true">Aperçu dev</div>
-<script src="../assets/js/site.js?v=549b5c89"></script>
+<script src="../assets/js/site.js?v=3974d160"></script>
 <script>
 /* Logo : blanc sur hero sombre, noir dès que l'en-tête devient opaque */
 (function(){var h=document.querySelector('.site-header'),i=document.querySelector('.brand img');if(!h||!i)return;
