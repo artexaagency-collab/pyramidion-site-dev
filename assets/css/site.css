@@ -549,3 +549,7 @@ a.card:hover { transform: translateY(-4px); }
 .nav-item .sub a:hover::before, .lang-menu a:hover::before, .dd-menu li:hover::before { transform: none; }
 .nav-item .sub a::after { display: none; }
 .filters button:focus:not(:focus-visible) { outline: none; }
+/* plus aucun filet noir d'ouverture : les en-têtes de blocs se posent sur un filet léger */
+.rule { border-top-color: var(--rule); }
+.label[style*="border-bottom:1px solid var(--ink)"] { border-bottom-color: var(--rule) !important; }
+.sec, .section-head { border-color: var(--rule); }
