@@ -41,8 +41,8 @@
         <label>Εταιρεία<input name="company" autocomplete="organization"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
         <label>Πέτρα<select name="stone"><option value="">Οποιαδήποτε</option><option value="sinai-pearl">Sinai Pearl</option><option value="sinai-grey">Sinai Grey</option><option value="sunny-menia">Sunny Menia</option><option value="sunny-silvia">Sunny Silvia</option><option value="galala">Galala</option><option value="basalt">Basalt</option><option value="light-yellow-mountain-face">Light Yellow Mountain Face</option><option value="dark-yellow-mountain-face">Dark Yellow Mountain Face</option><option value="sugar-white-mountain-face">Sugar White Mountain Face</option><option value="cream-mountain-face">Cream Mountain Face</option><option value="light-grey-mountain-face">Light Grey Mountain Face</option><option value="basalt-mountain-face">Basalt Mountain Face</option><option value="split-face">Σχιστή όψη</option><option value="new-halayeb">New Halayeb</option><option value="gandola">Gandola</option><option value="premium-grey">Premium Grey</option><option value="flagstone">Ακανόνιστες πλάκες</option><option value="paving">Δάπεδα</option></select></label>
-        <label>Αίτημα<select name="subject"><option>Προσφορά</option><option>Τεχνικά στοιχεία</option><option>Επίσκεψη στην αυλή</option><option>Άλλο</option></select></label>
-        <label>Μήνυμα<textarea name="message" placeholder="Έργο, ποσότητες, διαστάσεις, ημερομηνία παράδοσης"></textarea></label>
+        <label>Αίτημα<select name="subject"><option>Προσφορά</option><option>Τεχνικά στοιχεία</option><option>Έντυπος κατάλογος</option><option>Επίσκεψη στην αυλή</option><option>Άλλο</option></select></label>
+        <label>Μήνυμα<textarea name="message" placeholder="Έργο, ποσότητες, διαστάσεις, ημερομηνία παράδοσης" data-catalogue="Θα ήθελα να λάβω έντυπο αντίτυπο της Συλλογής Φυσικής Πέτρας 2027. Ταχυδρομική διεύθυνση:"></textarea></label>
         <div><button class="btn btn-solid" type="submit">Αποστολή</button></div>
         <p class="note">Η φόρμα ανοίγει το πρόγραμμα email σας. Στον τελικό ιστότοπο θα αντικατασταθεί από φόρμα διακομιστή.</p>
       </form>
@@ -52,7 +52,7 @@
 <script>
 /* Pré-sélection de la pierre et du sujet depuis l'URL (?stone=...&subject=...) */
 (function(){var q=new URLSearchParams(location.search),f=document.querySelector('.form');if(!f)return;
-if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Τεχνικά στοιχεία';if(s==='quotation')f.subject.value='Προσφορά';})();
+if(q.get('stone'))f.stone.value=q.get('stone');var s=q.get('subject');if(s==='data-sheet')f.subject.value='Τεχνικά στοιχεία';if(s==='quotation')f.subject.value='Προσφορά';if(s==='catalogue'){f.subject.value='Έντυπος κατάλογος';f.message.value=f.message.dataset.catalogue||'';}})();
 </script>
 
 </main>
