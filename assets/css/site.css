@@ -542,3 +542,10 @@ a.card:hover { transform: translateY(-4px); }
 .form .btn[type="submit"]:hover { color: var(--ochre-text); }
 
 .dd-btn:focus:not(:focus-visible), .lang-btn:focus:not(:focus-visible), .btn:focus:not(:focus-visible) { outline: none; }
+/* entrées de menu : ocre + filet, comme partout */
+.nav-item .sub a, .lang-menu a, .dd-menu li { position: relative; }
+.nav-item .sub a::before, .lang-menu a::before, .dd-menu li::before { content: ""; position: absolute; left: 22px; right: 22px; bottom: 6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.nav-item .sub a:hover, .lang-menu a:hover, .dd-menu li:hover { color: var(--ochre-text); }
+.nav-item .sub a:hover::before, .lang-menu a:hover::before, .dd-menu li:hover::before { transform: none; }
+.nav-item .sub a::after { display: none; }
+.filters button:focus:not(:focus-visible) { outline: none; }

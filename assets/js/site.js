@@ -32,14 +32,19 @@
   // 3. Filtres de la collection (boutons aria-pressed, cartes data-family)
   var filters = document.querySelector(".filters");
   if (filters) {
-    var cards = document.querySelectorAll("[data-family]");
+    var sections = ["marble", "natural", "granite", "landscape"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function apply(f, scroll) {
+      filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.filter === f ? "true" : "false"); });
+      sections.forEach(function (s) { s.style.display = (f === "all" || s.id === f) ? "" : "none"; });
+      if (scroll && f !== "all") { var s = document.getElementById(f); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
     filters.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      var f = b.dataset.filter;
-      cards.forEach(function (c) { c.hidden = f !== "all" && c.dataset.family !== f; });
+      var b = e.target.closest("button"); if (!b) return; b.blur();
+      apply(b.dataset.filter, false);
     });
+    // arrivée par ancre (#granite depuis le menu) : on active le filtre correspondant
+    function fromHash() { var h = location.hash.replace("#", ""); if (sections.some(function (s) { return s.id === h; })) apply(h, false); }
+    fromHash(); window.addEventListener("hashchange", fromHash);
   }
 })();
 
