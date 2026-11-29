@@ -190,3 +190,26 @@
   document.addEventListener("click", closeAll);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 })();
+
+/* Consentement cookies : rien n'est chargé avant l'accord ; choix conservé 6 mois ; analytics (GA4) seulement si un identifiant est configuré */
+(function () {
+  var box = document.getElementById("consent"); if (!box) return;
+  var KEY = "pyr_consent";
+  function read() { try { var m = document.cookie.match(/(?:^|; )pyr_consent=([^;]*)/); return m ? m[1] : null; } catch (e) { return null; } }
+  function write(v) { try { document.cookie = KEY + "=" + v + "; max-age=" + 180 * 24 * 3600 + "; path=/; SameSite=Lax"; } catch (e) {} }
+  function loadAnalytics() {
+    var id = window.PYR && window.PYR.ga; if (!id || window.__ga) return; window.__ga = true;
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } window.gtag = gtag;
+    gtag("js", new Date()); gtag("config", id, { anonymize_ip: true });
+  }
+  function show() { box.hidden = false; } function hide() { box.hidden = true; }
+  var c = read();
+  if (c === "accept") loadAnalytics(); else if (c !== "reject") show();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-consent]"); if (!b) return;
+    var a = b.getAttribute("data-consent");
+    if (a === "open") { e.preventDefault(); show(); return; }
+    write(a); hide(); if (a === "accept") loadAnalytics();
+  });
+})();
