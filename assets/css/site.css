@@ -428,7 +428,7 @@ a.card:hover { transform: translateY(-4px); }
 .filters button:hover { color: var(--ink); }
 .filters button[aria-pressed="true"] { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
 .menu-btn, .site-header.on-dark .menu-btn { border: 0; padding: 0; min-width: 0; letter-spacing: .2em; }
-.form button.btn-solid { border-bottom: 1px solid currentColor; padding: 6px 0; }
+.form button.btn-solid { padding: 6px 0; cursor: pointer; }
 .nav { align-items: center; flex-wrap: nowrap; }
 .nav-item > a { padding: 26px 0; display: inline-block; }
 .nav > a { padding: 26px 0; display: inline-block; }
@@ -517,3 +517,5 @@ a.card:hover { transform: translateY(-4px); }
 .form label:has(.dd-btn[aria-expanded="true"]) { z-index: 30; }
 .dd-menu { z-index: 40; }
 .reveal.in { will-change: auto; }
+
+.form .btn { margin-top: 8px; }
